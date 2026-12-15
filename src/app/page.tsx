@@ -22,55 +22,73 @@ export default function HomePage() {
       <Navbar onGetStarted={() => setDialogOpen(true)} />
 
       <main>
-        {/* 1. Deep Forest-Teal Photographic Hero */}
-        <section className="bg-[#0D3B40] text-white">
-          <div className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16 lg:py-24">
-            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-              <div className="lg:col-span-6">
-                <p className="text-sm font-medium text-[#F0C97A]">
-                  Oakwood NBO · Employee Financial Wellness
-                </p>
+        {/* 1. Full-Bleed Real-Photo Hero */}
+        <section className="relative overflow-hidden bg-[#0A2225] text-white">
+          <Image
+            src="/images/hero-couple.jpg"
+            alt="A smiling couple enjoying a warm moment outdoors surrounded by tropical greenery"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[72%_22%]"
+          />
 
-                <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-white text-balance sm:text-5xl lg:text-[3.5rem]">
-                  A calmer way to prepare for life after work.
-                </h1>
+          {/* Directional editorial scrim for crisp text legibility on left */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#0A2225]/95 via-[#0A2225]/80 to-[#0A2225]/25 max-lg:bg-gradient-to-b max-lg:from-[#0A2225]/90 max-lg:via-[#0A2225]/75 max-lg:to-[#0A2225]/85"
+          />
 
-                <p className="mt-6 max-w-lg text-base leading-relaxed text-[#D2E2E4] sm:text-lg">
-                  Project Retire helps employees understand where their
-                  retirement stands today, learn practical financial habits, and
-                  plan for the years ahead with quiet confidence.
-                </p>
+          <div className="relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24 lg:pb-24 lg:pt-28">
+            <div className="max-w-xl">
+              <p className="text-sm font-medium text-[#F0C97A]">
+                Oakwood NBO · Employee Financial Wellness
+              </p>
 
-                <div className="mt-9 flex flex-wrap items-center gap-5">
-                  <Button
-                    type="button"
-                    size="lg"
-                    onClick={() => setDialogOpen(true)}
-                    className="h-12 bg-[#D4952A] px-7 text-sm font-semibold text-[#0D2326] hover:bg-[#C48620]"
-                  >
-                    Start your readiness check
-                    <ArrowRight className="size-4" />
-                  </Button>
-                  <a
-                    href="#about"
-                    className="text-sm font-medium text-white/90 underline-offset-4 transition-colors hover:text-[#F0C97A] hover:underline"
-                  >
-                    Learn how it works
-                  </a>
-                </div>
+              <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-white text-balance sm:text-5xl lg:text-[3.65rem]">
+                A calmer way to prepare for life after work.
+              </h1>
+
+              <p className="mt-6 text-base leading-relaxed text-[#E3ECEE] sm:text-lg">
+                Project Retire helps employees understand where their
+                retirement stands today, learn practical financial habits, and
+                plan for the years ahead with quiet confidence.
+              </p>
+
+              <div className="mt-9 flex flex-wrap items-center gap-5">
+                <Button
+                  type="button"
+                  size="lg"
+                  onClick={() => setDialogOpen(true)}
+                  className="h-12 bg-[#D4952A] px-7 text-sm font-semibold text-[#0D2326] hover:bg-[#C48620]"
+                >
+                  Start your readiness check
+                  <ArrowRight className="size-4" />
+                </Button>
+                <a
+                  href="#about"
+                  className="text-sm font-medium text-white underline-offset-4 transition-colors hover:text-[#F0C97A] hover:underline"
+                >
+                  See how it works
+                </a>
               </div>
+            </div>
+          </div>
 
-              <div className="lg:col-span-6">
-                <div className="overflow-hidden rounded-2xl bg-[#154A50] shadow-2xl ring-1 ring-white/10">
-                  <Image
-                    src="/images/hero-couple.jpg"
-                    alt="A smiling Filipino couple enjoying morning coffee together on a sunlit home veranda"
-                    width={1200}
-                    height={900}
-                    priority
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                </div>
+          {/* Grounded Trust Strip anchored at bottom of Hero */}
+          <div className="relative z-10 border-t border-white/15 bg-[#0A2225]/75 backdrop-blur-md">
+            <div className="mx-auto grid max-w-6xl gap-4 px-5 py-4 text-xs sm:grid-cols-3 sm:px-8">
+              <div>
+                <p className="font-semibold text-white">5-minute readiness check</p>
+                <p className="mt-0.5 text-[#C9D8DA]">Plain-language questions, zero spreadsheets</p>
+              </div>
+              <div>
+                <p className="font-semibold text-white">Built for every decade</p>
+                <p className="mt-0.5 text-[#C9D8DA]">Guidance from your 20s through your 60s</p>
+              </div>
+              <div>
+                <p className="font-semibold text-white">Private by design</p>
+                <p className="mt-0.5 text-[#C9D8DA]">Your personal figures stay strictly yours</p>
               </div>
             </div>
           </div>
@@ -79,7 +97,7 @@ export default function HomePage() {
         {/* 2. Why Project Retire — Editorial Photo + Human Story */}
         <section
           id="about"
-          className="scroll-mt-20 bg-white py-20 sm:py-28"
+          className="scroll-mt-24 bg-white py-20 sm:py-28"
         >
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
@@ -87,7 +105,7 @@ export default function HomePage() {
                 <div className="overflow-hidden rounded-2xl bg-secondary">
                   <Image
                     src="/images/story-morning-table.jpg"
-                    alt="Warm morning light across an oak table with an open notebook, pen, and coffee mug"
+                    alt="An open reflection journal, pen, ceramic vase, and black coffee on a warm oak table"
                     width={1280}
                     height={800}
                     className="aspect-[16/10] w-full object-cover"
@@ -138,7 +156,7 @@ export default function HomePage() {
         {/* 3. What Project Retire Offers — Clean 3-Pillar Showcase */}
         <section
           id="programs"
-          className="scroll-mt-20 border-t border-border bg-secondary py-20 sm:py-28"
+          className="scroll-mt-24 border-t border-border bg-secondary py-20 sm:py-28"
         >
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="max-w-2xl">
@@ -179,7 +197,7 @@ export default function HomePage() {
         {/* 4. Concise Employee FAQ */}
         <section
           id="faq"
-          className="scroll-mt-20 border-t border-border bg-white py-20 sm:py-24"
+          className="scroll-mt-24 border-t border-border bg-white py-20 sm:py-24"
         >
           <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-12">
             <div className="lg:col-span-4">

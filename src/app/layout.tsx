@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/newsreader";
 import "@fontsource-variable/plus-jakarta-sans";
-import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Project Retire — Employee Financial Readiness & Cloud Security Prototype",
+  title: "Project Retire — Financial Education & Retirement Readiness",
   description:
-    "Technology-enabled financial education and retirement readiness prototype for Emperor City Unit – Oakwood NBO, demonstrating 3-tier AWS architecture, RBAC, and AES-256-GCM privacy controls with synthetic data.",
+    "A calm, practical retirement readiness and financial education platform helping employees plan their future with clarity.",
 };
 
 export default function RootLayout({

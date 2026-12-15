@@ -25,7 +25,6 @@
 
   --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Newsreader Variable", Georgia, Cambria, serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
 
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
@@ -34,26 +33,26 @@
 }
 
 :root {
-  --background: #F8FAFB;
-  --foreground: #102A33;
+  --background: #FFFFFF;
+  --foreground: #14262B;
   --card: #FFFFFF;
-  --card-foreground: #102A33;
+  --card-foreground: #14262B;
   --popover: #FFFFFF;
-  --popover-foreground: #102A33;
-  --primary: #0B5D63;
+  --popover-foreground: #14262B;
+  --primary: #0F5C5C;
   --primary-foreground: #FFFFFF;
-  --secondary: #EEF3F5;
-  --secondary-foreground: #102A33;
-  --muted: #EEF3F5;
-  --muted-foreground: #4A606A;
-  --accent: #FDF6E7;
-  --accent-foreground: #7D5108;
-  --amber: #B87A14;
+  --secondary: #F5F7F6;
+  --secondary-foreground: #14262B;
+  --muted: #F5F7F6;
+  --muted-foreground: #52646A;
+  --accent: #FBF5E8;
+  --accent-foreground: #7A500A;
+  --amber: #C88A1E;
   --destructive: #B42318;
   --destructive-foreground: #FFFFFF;
-  --border: #DCE3E8;
-  --input: #DCE3E8;
-  --ring: #0B5D63;
+  --border: #E4E9E8;
+  --input: #DCE3E2;
+  --ring: #0F5C5C;
   --radius: 0.5rem;
 }
 

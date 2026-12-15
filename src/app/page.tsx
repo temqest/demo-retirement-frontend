@@ -1,180 +1,256 @@
-import { ArrowRight } from "lucide-react";
+"use client";
+
+import * as React from "react";
+import Image from "next/image";
+import { ArrowRight, Check } from "lucide-react";
+import { FAQ_ITEMS, PROGRAM_PILLARS } from "@/lib/synthetic-data";
 import { Navbar } from "@/components/landing/navbar";
-import { RetirementEstimator } from "@/components/landing/retirement-estimator";
-import { LifeStagesSection } from "@/components/landing/life-stages-section";
-import { EducationPreview } from "@/components/landing/education-preview";
+import { GetStartedDialog } from "@/components/landing/get-started-dialog";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 
 export default function HomePage() {
+  const [dialogOpen, setDialogOpen] = React.useState(false);
+
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
-      <Navbar />
+      <Navbar onGetStarted={() => setDialogOpen(true)} />
 
       <main>
-        {/* Editorial Hero */}
-        <section className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pt-16 lg:pb-24 lg:pt-20">
-          <div className="max-w-3xl">
-            <p className="text-sm font-medium text-primary">
-              Employee Financial Wellness · Oakwood NBO
-            </p>
-            <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.1] tracking-tight text-foreground text-balance sm:text-5xl lg:text-[3.5rem]">
-              Know where your retirement stands—long before you need it.
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Project Retire gives employees a calm, private place to estimate
-              future income, understand retirement gaps in plain language, and
-              build steady financial habits at their own pace.
-            </p>
+        {/* 1. Deep Forest-Teal Photographic Hero */}
+        <section className="bg-[#0D3B40] text-white">
+          <div className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16 lg:py-24">
+            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+              <div className="lg:col-span-6">
+                <p className="text-sm font-medium text-[#F0C97A]">
+                  Oakwood NBO · Employee Financial Wellness
+                </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-5">
-              <Button asChild size="lg" className="px-6">
-                <a href="#estimator">
-                  Try the readiness estimator
-                  <ArrowRight className="size-4" />
-                </a>
-              </Button>
-              <a
-                href="#guides"
-                className="text-sm font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
-              >
-                Browse financial guides
-              </a>
-            </div>
-          </div>
+                <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-white text-balance sm:text-5xl lg:text-[3.5rem]">
+                  A calmer way to prepare for life after work.
+                </h1>
 
-          {/* Quiet Editorial Horizon Illustration (Vector — zero external assets) */}
-          <div className="mt-14 border-t border-border pt-8 sm:mt-16">
-            <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <p className="text-xs font-medium text-muted-foreground">
-                Illustrative compounding horizon — steady monthly savings from age 30 to 60
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Figures in Philippine Pesos (₱)
-              </p>
-            </div>
+                <p className="mt-6 max-w-lg text-base leading-relaxed text-[#D2E2E4] sm:text-lg">
+                  Project Retire helps employees understand where their
+                  retirement stands today, learn practical financial habits, and
+                  plan for the years ahead with quiet confidence.
+                </p>
 
-            <div className="mt-4 overflow-hidden">
-              <svg
-                viewBox="0 0 1120 190"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                role="img"
-                aria-label="A calm upward compounding horizon curve illustrating steady retirement savings growth from age 30 to age 60"
-                className="h-auto w-full"
-              >
-                <defs>
-                  <linearGradient id="horizonFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#0F5C5C" stopOpacity="0.11" />
-                    <stop offset="100%" stopColor="#0F5C5C" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
+                <div className="mt-9 flex flex-wrap items-center gap-5">
+                  <Button
+                    type="button"
+                    size="lg"
+                    onClick={() => setDialogOpen(true)}
+                    className="h-12 bg-[#D4952A] px-7 text-sm font-semibold text-[#0D2326] hover:bg-[#C48620]"
+                  >
+                    Start your readiness check
+                    <ArrowRight className="size-4" />
+                  </Button>
+                  <a
+                    href="#about"
+                    className="text-sm font-medium text-white/90 underline-offset-4 transition-colors hover:text-[#F0C97A] hover:underline"
+                  >
+                    Learn how it works
+                  </a>
+                </div>
+              </div>
 
-                {/* Subtle horizontal baseline rules */}
-                <line x1="0" y1="180" x2="1120" y2="180" stroke="#E4E9E8" strokeWidth="1" />
-                <line x1="0" y1="120" x2="1120" y2="120" stroke="#EEF2F1" strokeWidth="1" strokeDasharray="4 6" />
-                <line x1="0" y1="60" x2="1120" y2="60" stroke="#EEF2F1" strokeWidth="1" strokeDasharray="4 6" />
-
-                {/* Contributions baseline (gentle linear slope) */}
-                <path
-                  d="M0 176 L373 152 L746 124 L1120 94"
-                  stroke="#94A8AC"
-                  strokeWidth="1.5"
-                  strokeDasharray="5 5"
-                />
-
-                {/* Compounded growth area & primary curve */}
-                <path
-                  d="M0 176 C 240 168, 480 144, 746 98 C 910 70, 1020 44, 1120 22 L1120 180 L0 180 Z"
-                  fill="url(#horizonFill)"
-                />
-                <path
-                  d="M0 176 C 240 168, 480 144, 746 98 C 910 70, 1020 44, 1120 22"
-                  stroke="#0F5C5C"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-
-                {/* Decade milestone markers */}
-                <circle cx="4" cy="176" r="4" fill="#0F5C5C" />
-                <circle cx="373" cy="148" r="4.5" fill="#FFFFFF" stroke="#0F5C5C" strokeWidth="2" />
-                <circle cx="746" cy="98" r="4.5" fill="#FFFFFF" stroke="#0F5C5C" strokeWidth="2" />
-                <circle cx="1114" cy="24" r="5.5" fill="#C88A1E" stroke="#FFFFFF" strokeWidth="2" />
-              </svg>
-
-              <div className="mt-3 grid grid-cols-2 gap-2 text-xs text-muted-foreground sm:grid-cols-4">
-                <span>Age 30 · Starting habit</span>
-                <span className="sm:text-center">Age 40 · Building momentum</span>
-                <span className="sm:text-center">Age 50 · Compounding grows</span>
-                <span className="font-semibold text-foreground sm:text-right">
-                  Age 60 · Retirement horizon
-                </span>
+              <div className="lg:col-span-6">
+                <div className="overflow-hidden rounded-2xl bg-[#154A50] shadow-2xl ring-1 ring-white/10">
+                  <Image
+                    src="/images/hero-couple.jpg"
+                    alt="A smiling Filipino couple enjoying morning coffee together on a sunlit home veranda"
+                    width={1200}
+                    height={900}
+                    priority
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <RetirementEstimator />
-        <LifeStagesSection />
-        <EducationPreview />
-
-        {/* Quiet Peace-of-Mind Closing Band */}
-        <section className="border-t border-border bg-white py-20 sm:py-24">
+        {/* 2. Why Project Retire — Editorial Photo + Human Story */}
+        <section
+          id="about"
+          className="scroll-mt-20 bg-white py-20 sm:py-28"
+        >
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <div className="max-w-xl">
-              <h2 className="font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
-                Built for your peace of mind
+            <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className="order-2 lg:order-1 lg:col-span-6">
+                <div className="overflow-hidden rounded-2xl bg-secondary">
+                  <Image
+                    src="/images/story-morning-table.jpg"
+                    alt="Warm morning light across an oak table with an open notebook, pen, and coffee mug"
+                    width={1280}
+                    height={800}
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="order-1 lg:order-2 lg:col-span-6">
+                <p className="text-sm font-medium text-primary">
+                  Why Project Retire
+                </p>
+                <h2 className="mt-3 font-serif text-3xl font-medium leading-tight tracking-tight text-foreground sm:text-4xl">
+                  Retirement planning shouldn’t feel intimidating or rushed.
+                </h2>
+                <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+                  Most working professionals want to prepare well for their
+                  future, yet put it off because financial advice often feels
+                  complicated, impersonal, or tied to a sales pitch.
+                </p>
+                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                  Project Retire gives you a straightforward starting point—so
+                  you can see what matters now, take manageable steps, and
+                  revisit your plan as your career grows.
+                </p>
+
+                <ul className="mt-8 space-y-3.5 border-t border-border pt-6">
+                  {[
+                    "Plain-language guidance built for everyday employees",
+                    "Designed around your career stage, not one-size-fits-all advice",
+                    "Completely private—your personal figures stay yours",
+                  ].map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-3 text-sm font-medium text-foreground"
+                    >
+                      <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground">
+                        <Check className="size-3.5" />
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. What Project Retire Offers — Clean 3-Pillar Showcase */}
+        <section
+          id="programs"
+          className="scroll-mt-20 border-t border-border bg-secondary py-20 sm:py-28"
+        >
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <div className="max-w-2xl">
+              <p className="text-sm font-medium text-primary">
+                Inside the program
+              </p>
+              <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
+                Three simple ways to build lasting readiness
               </h2>
-              <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-                Planning for retirement involves personal numbers. Every part of
-                Project Retire is built around quiet trust.
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                No cluttered dashboards or overwhelming spreadsheets—just clear
+                tools and practical financial education you can use at your own
+                pace.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-10 border-t border-border pt-10 md:grid-cols-3">
-              <div>
-                <h3 className="text-base font-semibold text-foreground">
-                  Private to you
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Your salary, savings, and personal estimates stay strictly
-                  yours—never shared with your manager, coworkers, or outside
-                  marketers.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-base font-semibold text-foreground">
-                  Clear math, no pressure
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Explore scenarios honestly without surprise sales calls. When
-                  you want one-on-one guidance, you choose when to ask.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-base font-semibold text-foreground">
-                  Made for real workdays
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Check your estimate in five minutes on your laptop or phone
-                  and revisit once a year as your career grows.
-                </p>
-              </div>
+            <div className="mt-14 grid gap-10 lg:grid-cols-3 lg:gap-12">
+              {PROGRAM_PILLARS.map((pillar) => (
+                <article
+                  key={pillar.title}
+                  className="border-t-2 border-primary/25 pt-6"
+                >
+                  <p className="text-xs font-medium text-[#9A6812]">
+                    {pillar.highlight}
+                  </p>
+                  <h3 className="mt-2 font-serif text-2xl font-medium text-foreground">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {pillar.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Concise Employee FAQ */}
+        <section
+          id="faq"
+          className="scroll-mt-20 border-t border-border bg-white py-20 sm:py-24"
+        >
+          <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h2 className="font-serif text-3xl font-medium tracking-tight text-foreground">
+                Common questions
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                Everything you should know before starting your retirement
+                readiness check.
+              </p>
+            </div>
+
+            <div className="lg:col-span-8">
+              <Accordion
+                type="single"
+                collapsible
+                defaultValue={FAQ_ITEMS[0].id}
+                className="border-t border-border"
+              >
+                {FAQ_ITEMS.map((item) => (
+                  <AccordionItem key={item.id} value={item.id}>
+                    <AccordionTrigger className="py-5 text-base font-medium">
+                      {item.question}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+                      {item.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. High-Contrast Closing CTA Band */}
+        <section className="bg-[#0D3B40] py-20 text-white sm:py-24">
+          <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
+            <h2 className="font-serif text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
+              Take your first step toward a confident retirement.
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#D2E2E4]">
+              Five quiet minutes today can bring years of clarity. Start your
+              private readiness check whenever you’re ready.
+            </p>
+            <div className="mt-8">
+              <Button
+                type="button"
+                size="lg"
+                onClick={() => setDialogOpen(true)}
+                className="h-12 bg-[#D4952A] px-8 text-sm font-semibold text-[#0D2326] hover:bg-[#C48620]"
+              >
+                Start your readiness check
+                <ArrowRight className="size-4" />
+              </Button>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-border bg-secondary py-10">
+      <footer className="border-t border-border bg-white py-10">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:px-8">
           <p className="font-medium text-foreground">
             Project Retire · Emperor City Unit, Oakwood NBO
           </p>
           <p>
-            Design concept prototype using synthetic figures for illustrative
-            purposes only.
+            Employee financial wellness prototype using synthetic data only.
           </p>
         </div>
       </footer>
+
+      <GetStartedDialog open={dialogOpen} onOpenChange={setDialogOpen} />
     </div>
   );
 }

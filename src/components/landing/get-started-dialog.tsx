@@ -1,0 +1,109 @@
+"use client";
+
+import * as React from "react";
+import { CheckCircle2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
+interface GetStartedDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}
+
+export function GetStartedDialog({
+  open,
+  onOpenChange,
+}: GetStartedDialogProps) {
+  const [email, setEmail] = React.useState("");
+  const [submitted, setSubmitted] = React.useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubmitted(true);
+  };
+
+  const handleOpenChange = (nextOpen: boolean) => {
+    onOpenChange(nextOpen);
+    if (!nextOpen) {
+      setTimeout(() => {
+        setSubmitted(false);
+        setEmail("");
+      }, 200);
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      <DialogContent>
+        {submitted ? (
+          <div className="py-4 text-center">
+            <div className="mx-auto flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <CheckCircle2 className="size-6" />
+            </div>
+            <h3 className="mt-4 font-serif text-2xl font-medium text-foreground">
+              You’re on the preview list
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              This is an interactive design prototype for Project Retire. No
+              real account was created and{" "}
+              <span className="font-medium text-foreground">{email}</span> was
+              not stored.
+            </p>
+            <Button
+              type="button"
+              className="mt-6 w-full"
+              onClick={() => handleOpenChange(false)}
+            >
+              Return to page
+            </Button>
+          </div>
+        ) : (
+          <>
+            <DialogHeader>
+              <DialogTitle>Begin your readiness check</DialogTitle>
+              <DialogDescription>
+                Sign in with your employee email to access your private
+                retirement readiness workspace.
+              </DialogDescription>
+            </DialogHeader>
+
+            <form onSubmit={handleSubmit} className="mt-2 space-y-4">
+              <div>
+                <label
+                  htmlFor="employee-email"
+                  className="block text-sm font-medium text-foreground"
+                >
+                  Work email
+                </label>
+                <input
+                  id="employee-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@company.com"
+                  className="mt-1.5 flex h-11 w-full rounded-md border border-input bg-white px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                />
+              </div>
+
+              <Button type="submit" size="lg" className="w-full">
+                Continue
+              </Button>
+
+              <p className="text-center text-xs leading-relaxed text-muted-foreground">
+                Design prototype preview — please use a fictional email only.
+              </p>
+            </form>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}

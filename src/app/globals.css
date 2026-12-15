@@ -17,6 +17,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-amber: var(--amber);
+  --color-brand-deep: var(--brand-deep);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -34,25 +35,26 @@
 
 :root {
   --background: #FFFFFF;
-  --foreground: #14262B;
+  --foreground: #12262A;
   --card: #FFFFFF;
-  --card-foreground: #14262B;
+  --card-foreground: #12262A;
   --popover: #FFFFFF;
-  --popover-foreground: #14262B;
-  --primary: #0F5C5C;
+  --popover-foreground: #12262A;
+  --primary: #0D3B40;
   --primary-foreground: #FFFFFF;
-  --secondary: #F5F7F6;
-  --secondary-foreground: #14262B;
-  --muted: #F5F7F6;
-  --muted-foreground: #52646A;
-  --accent: #FBF5E8;
+  --secondary: #F6F8F7;
+  --secondary-foreground: #12262A;
+  --muted: #F6F8F7;
+  --muted-foreground: #4E6166;
+  --accent: #FBF4E4;
   --accent-foreground: #7A500A;
-  --amber: #C88A1E;
+  --amber: #D4952A;
+  --brand-deep: #0D3B40;
   --destructive: #B42318;
   --destructive-foreground: #FFFFFF;
   --border: #E4E9E8;
   --input: #DCE3E2;
-  --ring: #0F5C5C;
+  --ring: #0D3B40;
   --radius: 0.5rem;
 }
 

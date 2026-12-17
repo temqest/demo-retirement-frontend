@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, Eye, EyeOff, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-type UserRole = "employee" | "hr";
+type UserRole = "employee" | "hr" | "admin";
 
 export default function SignInPage() {
   const router = useRouter();
@@ -41,13 +41,23 @@ export default function SignInPage() {
     }
 
     setTimeout(() => {
-      router.push(role === "hr" ? "/hr" : "/dashboard");
+      if (role === "admin") {
+        router.push("/admin");
+      } else if (role === "hr") {
+        router.push("/hr");
+      } else {
+        router.push("/dashboard");
+      }
     }, 400);
   };
 
   const fillDemoAccount = () => {
     setEmail(
-      role === "hr" ? "claire.santos@company.com" : "alex.rivera@company.com"
+      role === "admin"
+        ? "patrick.admin@company.com"
+        : role === "hr"
+          ? "claire.santos@company.com"
+          : "alex.rivera@company.com"
     );
     setPassword("demo-password-123");
     setError(null);
@@ -91,7 +101,7 @@ export default function SignInPage() {
           <div
             role="tablist"
             aria-label="Workspace role"
-            className="mt-6 grid grid-cols-2 gap-1.5 rounded-lg border border-border bg-secondary p-1"
+            className="mt-6 grid grid-cols-3 gap-1.5 rounded-lg border border-border bg-secondary p-1"
           >
             <button
               type="button"
@@ -127,6 +137,23 @@ export default function SignInPage() {
             >
               HR &amp; Wellness
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={role === "admin"}
+              onClick={() => {
+                setRole("admin");
+                setError(null);
+              }}
+              className={cn(
+                "rounded-md py-2 text-xs font-semibold transition-all cursor-pointer",
+                role === "admin"
+                  ? "bg-white text-foreground shadow-xs"
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              System Admin
+            </button>
           </div>
 
           <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
@@ -145,9 +172,11 @@ export default function SignInPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={
-                  role === "hr"
-                    ? "claire.santos@company.com"
-                    : "alex.rivera@company.com"
+                  role === "admin"
+                    ? "patrick.admin@company.com"
+                    : role === "hr"
+                      ? "claire.santos@company.com"
+                      : "alex.rivera@company.com"
                 }
                 disabled={isSubmitting}
                 className="mt-1.5 flex h-11 w-full rounded-md border border-input bg-white px-3.5 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-60"
@@ -216,9 +245,11 @@ export default function SignInPage() {
                 </>
               ) : (
                 <>
-                  {role === "hr"
-                    ? "Sign in to HR & Wellness"
-                    : "Sign in to Employee Workspace"}
+                  {role === "admin"
+                    ? "Sign in to System Admin"
+                    : role === "hr"
+                      ? "Sign in to HR & Wellness"
+                      : "Sign in to Employee Workspace"}
                   <ArrowRight className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
                 </>
               )}
@@ -226,9 +257,11 @@ export default function SignInPage() {
           </form>
 
           <p className="mt-6 border-t border-border pt-5 text-center text-xs leading-relaxed text-muted-foreground">
-            {role === "hr"
-              ? "HR & Wellness sees anonymized cohort trends and opt-in masked coaching briefs only."
-              : "Demo prototype sign-in — redirects directly to your employee dashboard."}
+            {role === "admin"
+              ? "System Admin console — MFA-gated operations, key rotation, and append-only audit logs."
+              : role === "hr"
+                ? "HR & Wellness sees anonymized cohort trends and opt-in masked coaching briefs only."
+                : "Demo prototype sign-in — redirects directly to your employee dashboard."}
           </p>
         </div>
       </main>

@@ -1,51 +1,80 @@
 "use client";
 
+import * as React from "react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface NavbarProps {
   onGetStarted: () => void;
 }
 
 export function Navbar({ onGetStarted }: NavbarProps) {
+  const [scrolled, setScrolled] = React.useState(false);
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur-md">
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-40 border-b transition-colors duration-300",
+        scrolled
+          ? "border-border bg-white/95 text-foreground shadow-xs backdrop-blur-md"
+          : "border-white/10 bg-[#0A2225]/25 text-white backdrop-blur-xs"
+      )}
+    >
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <a
           href="#top"
-          className="flex items-center gap-3 text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring rounded-xs"
+          className={cn(
+            "flex items-center rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4",
+            scrolled
+              ? "text-foreground focus-visible:outline-ring"
+              : "text-white focus-visible:outline-white"
+          )}
         >
-          <span
-            aria-hidden="true"
-            className="flex size-8 items-center justify-center rounded-lg bg-[#0D3B40] text-white"
-          >
-            <span className="size-2.5 rounded-full bg-[#D4952A]" />
+          <span className="font-serif text-xl font-medium leading-none tracking-tight">
+            Project Retire
           </span>
-          <div className="flex flex-col">
-            <span className="font-serif text-xl font-medium leading-none tracking-tight text-foreground">
-              Project Retire
-            </span>
-            <span className="mt-1 text-[11px] font-medium leading-none text-muted-foreground">
-              Oakwood NBO
-            </span>
-          </div>
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           <a
             href="#about"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className={cn(
+              "text-sm font-medium transition-colors",
+              scrolled
+                ? "text-muted-foreground hover:text-foreground"
+                : "text-white/80 hover:text-white"
+            )}
           >
             Why Project Retire
           </a>
           <a
             href="#programs"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className={cn(
+              "text-sm font-medium transition-colors",
+              scrolled
+                ? "text-muted-foreground hover:text-foreground"
+                : "text-white/80 hover:text-white"
+            )}
           >
             Programs
           </a>
           <a
             href="#faq"
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className={cn(
+              "text-sm font-medium transition-colors",
+              scrolled
+                ? "text-muted-foreground hover:text-foreground"
+                : "text-white/80 hover:text-white"
+            )}
           >
             FAQ
           </a>
@@ -57,7 +86,12 @@ export function Navbar({ onGetStarted }: NavbarProps) {
             variant="ghost"
             size="sm"
             onClick={onGetStarted}
-            className="hidden text-sm font-medium text-foreground sm:inline-flex"
+            className={cn(
+              "hidden text-sm font-medium sm:inline-flex",
+              scrolled
+                ? "text-foreground hover:bg-secondary"
+                : "text-white/90 hover:bg-white/10 hover:text-white"
+            )}
           >
             Sign in
           </Button>
@@ -65,7 +99,12 @@ export function Navbar({ onGetStarted }: NavbarProps) {
             type="button"
             size="sm"
             onClick={onGetStarted}
-            className="bg-[#0D3B40] px-4 text-sm font-semibold text-white hover:bg-[#0A2F33]"
+            className={cn(
+              "px-4 text-sm font-semibold transition-colors",
+              scrolled
+                ? "bg-[#0D3B40] text-white hover:bg-[#0A2F33]"
+                : "border border-white/25 bg-white/12 text-white backdrop-blur-sm hover:bg-white hover:text-[#0D2326]"
+            )}
           >
             Get started
           </Button>

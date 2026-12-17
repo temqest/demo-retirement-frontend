@@ -23,7 +23,7 @@ export default function HomePage() {
 
       <main>
         {/* 1. Full-Bleed Real-Photo Hero */}
-        <section className="relative overflow-hidden bg-[#0A2225] text-white">
+        <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#0A2225] text-white">
           <Image
             src="/images/hero-couple.jpg"
             alt="A smiling couple enjoying a warm moment outdoors surrounded by tropical greenery"
@@ -39,56 +39,78 @@ export default function HomePage() {
             className="absolute inset-0 bg-gradient-to-r from-[#0A2225]/95 via-[#0A2225]/80 to-[#0A2225]/25 max-lg:bg-gradient-to-b max-lg:from-[#0A2225]/90 max-lg:via-[#0A2225]/75 max-lg:to-[#0A2225]/85"
           />
 
-          <div className="relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24 lg:pb-24 lg:pt-28">
-            <div className="max-w-xl">
-              <p className="text-sm font-medium text-[#F0C97A]">
-                Oakwood NBO · Employee Financial Wellness
-              </p>
+          {/* Subtle top scrim for transparent navbar legibility */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#0A2225]/65 to-transparent"
+          />
 
-              <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-white text-balance sm:text-5xl lg:text-[3.65rem]">
-                A calmer way to prepare for life after work.
-              </h1>
+          <div className="relative z-10 flex flex-1 items-center">
+            <div className="mx-auto w-full max-w-6xl px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-32 lg:pb-20 lg:pt-36">
+              <div className="max-w-xl">
+                <p className="text-sm font-medium text-[#F0C97A]">
+                  Employee Financial Wellness
+                </p>
 
-              <p className="mt-6 text-base leading-relaxed text-[#E3ECEE] sm:text-lg">
-                Project Retire helps employees understand where their
-                retirement stands today, learn practical financial habits, and
-                plan for the years ahead with quiet confidence.
-              </p>
+                <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-white text-balance sm:text-5xl lg:text-[3.65rem]">
+                  A calmer way to prepare for life after work.
+                </h1>
 
-              <div className="mt-9 flex flex-wrap items-center gap-5">
-                <Button
-                  type="button"
-                  size="lg"
-                  onClick={() => setDialogOpen(true)}
-                  className="h-12 bg-[#D4952A] px-7 text-sm font-semibold text-[#0D2326] hover:bg-[#C48620]"
-                >
-                  Start your readiness check
-                  <ArrowRight className="size-4" />
-                </Button>
-                <a
-                  href="#about"
-                  className="text-sm font-medium text-white underline-offset-4 transition-colors hover:text-[#F0C97A] hover:underline"
-                >
-                  See how it works
-                </a>
+                <p className="mt-6 text-base leading-relaxed text-[#E3ECEE] sm:text-lg">
+                  Project Retire helps employees understand where their
+                  retirement stands today, learn practical financial habits, and
+                  plan for the years ahead with quiet confidence.
+                </p>
+
+                <div className="mt-9 flex flex-wrap items-center gap-5">
+                  <Button
+                    type="button"
+                    size="lg"
+                    onClick={() => setDialogOpen(true)}
+                    className="h-12 bg-[#D4952A] px-7 text-sm font-semibold text-[#0D2326] hover:bg-[#C48620]"
+                  >
+                    Start your readiness check
+                    <ArrowRight className="size-4" />
+                  </Button>
+                  <a
+                    href="#about"
+                    className="text-sm font-medium text-white underline-offset-4 transition-colors hover:text-[#F0C97A] hover:underline"
+                  >
+                    See how it works
+                  </a>
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Grounded Trust Strip anchored at bottom of Hero */}
-          <div className="relative z-10 border-t border-white/15 bg-[#0A2225]/75 backdrop-blur-md">
-            <div className="mx-auto grid max-w-6xl gap-4 px-5 py-4 text-xs sm:grid-cols-3 sm:px-8">
-              <div>
-                <p className="font-semibold text-white">5-minute readiness check</p>
-                <p className="mt-0.5 text-[#C9D8DA]">Plain-language questions, zero spreadsheets</p>
-              </div>
-              <div>
-                <p className="font-semibold text-white">Built for every decade</p>
-                <p className="mt-0.5 text-[#C9D8DA]">Guidance from your 20s through your 60s</p>
-              </div>
-              <div>
-                <p className="font-semibold text-white">Private by design</p>
-                <p className="mt-0.5 text-[#C9D8DA]">Your personal figures stay strictly yours</p>
+          {/* Grounded editorial trust strip with seamless bottom fade */}
+          <div className="relative z-10 bg-gradient-to-t from-[#071A1D] via-[#0A2225]/90 to-transparent pt-12 pb-7 sm:pt-16 sm:pb-9">
+            <div className="mx-auto max-w-6xl px-5 sm:px-8">
+              <div className="grid gap-6 border-t border-white/15 pt-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/12">
+                <div className="sm:pr-8">
+                  <p className="text-sm font-medium tracking-tight text-white">
+                    5-minute readiness check
+                  </p>
+                  <p className="mt-1 text-[13px] leading-snug text-[#BFD1D3]">
+                    Plain-language questions, zero spreadsheets
+                  </p>
+                </div>
+                <div className="sm:px-8">
+                  <p className="text-sm font-medium tracking-tight text-white">
+                    Built for every decade
+                  </p>
+                  <p className="mt-1 text-[13px] leading-snug text-[#BFD1D3]">
+                    Guidance from your 20s through your 60s
+                  </p>
+                </div>
+                <div className="sm:pl-8">
+                  <p className="text-sm font-medium tracking-tight text-white">
+                    Private by design
+                  </p>
+                  <p className="mt-1 text-[13px] leading-snug text-[#BFD1D3]">
+                    Your personal figures stay strictly yours
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -260,7 +282,7 @@ export default function HomePage() {
       <footer className="border-t border-border bg-white py-10">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:px-8">
           <p className="font-medium text-foreground">
-            Project Retire · Emperor City Unit, Oakwood NBO
+            Project Retire
           </p>
           <p>
             Employee financial wellness prototype using synthetic data only.

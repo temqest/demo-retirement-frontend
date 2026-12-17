@@ -172,7 +172,7 @@ export default function SignInPage() {
           </form>
 
           <p className="mt-6 border-t border-border pt-5 text-center text-xs leading-relaxed text-muted-foreground">
-            Semi-working prototype sign-in — redirects directly to the blank
+            Demo prototype sign-in — redirects directly to your employee
             dashboard.
           </p>
         </div>

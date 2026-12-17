@@ -13,6 +13,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/ui/reveal";
 
 export default function HomePage() {
   const [dialogOpen, setDialogOpen] = React.useState(false);
@@ -30,7 +31,7 @@ export default function HomePage() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[72%_22%]"
+            className="animate-hero-settle object-cover object-[72%_22%]"
           />
 
           {/* Directional editorial scrim for crisp text legibility on left */}
@@ -48,33 +49,45 @@ export default function HomePage() {
           <div className="relative z-10 flex flex-1 items-center">
             <div className="mx-auto w-full max-w-6xl px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-32 lg:pb-20 lg:pt-36">
               <div className="max-w-xl">
-                <p className="text-sm font-medium text-[#F0C97A]">
+                <p
+                  style={{ animationDelay: "60ms" }}
+                  className="animate-editorial-enter text-sm font-medium text-[#F0C97A]"
+                >
                   Employee Financial Wellness
                 </p>
 
-                <h1 className="mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-white text-balance sm:text-5xl lg:text-[3.65rem]">
+                <h1
+                  style={{ animationDelay: "140ms" }}
+                  className="animate-editorial-enter mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-tight text-white text-balance sm:text-5xl lg:text-[3.65rem]"
+                >
                   A calmer way to prepare for life after work.
                 </h1>
 
-                <p className="mt-6 text-base leading-relaxed text-[#E3ECEE] sm:text-lg">
+                <p
+                  style={{ animationDelay: "220ms" }}
+                  className="animate-editorial-enter mt-6 text-base leading-relaxed text-[#E3ECEE] sm:text-lg"
+                >
                   Project Retire helps employees understand where their
                   retirement stands today, learn practical financial habits, and
                   plan for the years ahead with quiet confidence.
                 </p>
 
-                <div className="mt-9 flex flex-wrap items-center gap-5">
+                <div
+                  style={{ animationDelay: "300ms" }}
+                  className="animate-editorial-enter mt-9 flex flex-wrap items-center gap-6"
+                >
                   <Button
                     type="button"
                     size="lg"
                     onClick={() => setDialogOpen(true)}
-                    className="h-12 bg-[#D4952A] px-7 text-sm font-semibold text-[#0D2326] hover:bg-[#C48620]"
+                    className="group h-12 bg-[#D4952A] px-7 text-sm font-semibold text-[#0D2326] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#C48620] active:scale-[0.98]"
                   >
                     Start your readiness check
-                    <ArrowRight className="size-4" />
+                    <ArrowRight className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
                   </Button>
                   <a
                     href="#about"
-                    className="text-sm font-medium text-white underline-offset-4 transition-colors hover:text-[#F0C97A] hover:underline"
+                    className="relative py-1 text-sm font-medium text-white/90 transition-colors duration-200 hover:text-[#F0C97A] after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-[#F0C97A] after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.16,1,0.3,1)] hover:after:scale-x-100"
                   >
                     See how it works
                   </a>
@@ -84,7 +97,10 @@ export default function HomePage() {
           </div>
 
           {/* Grounded editorial trust strip with seamless bottom fade */}
-          <div className="relative z-10 bg-gradient-to-t from-[#071A1D] via-[#0A2225]/90 to-transparent pt-12 pb-7 sm:pt-16 sm:pb-9">
+          <div
+            style={{ animationDelay: "380ms" }}
+            className="animate-editorial-enter relative z-10 bg-gradient-to-t from-[#071A1D] via-[#0A2225]/90 to-transparent pt-12 pb-7 sm:pt-16 sm:pb-9"
+          >
             <div className="mx-auto max-w-6xl px-5 sm:px-8">
               <div className="grid gap-6 border-t border-white/15 pt-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/12">
                 <div className="sm:pr-8">
@@ -123,19 +139,19 @@ export default function HomePage() {
         >
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-              <div className="order-2 lg:order-1 lg:col-span-6">
+              <Reveal variant="scale" className="order-2 lg:order-1 lg:col-span-6">
                 <div className="overflow-hidden rounded-2xl bg-secondary">
                   <Image
                     src="/images/story-morning-table.jpg"
                     alt="An open reflection journal, pen, ceramic vase, and black coffee on a warm oak table"
                     width={1280}
                     height={800}
-                    className="aspect-[16/10] w-full object-cover"
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.02]"
                   />
                 </div>
-              </div>
+              </Reveal>
 
-              <div className="order-1 lg:order-2 lg:col-span-6">
+              <Reveal delay={100} className="order-1 lg:order-2 lg:col-span-6">
                 <p className="text-sm font-medium text-primary">
                   Why Project Retire
                 </p>
@@ -170,7 +186,7 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
@@ -181,7 +197,7 @@ export default function HomePage() {
           className="scroll-mt-24 border-t border-border bg-secondary py-20 sm:py-28"
         >
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <div className="max-w-2xl">
+            <Reveal className="max-w-2xl">
               <p className="text-sm font-medium text-primary">
                 Inside the program
               </p>
@@ -193,24 +209,27 @@ export default function HomePage() {
                 tools and practical financial education you can use at your own
                 pace.
               </p>
-            </div>
+            </Reveal>
 
             <div className="mt-14 grid gap-10 lg:grid-cols-3 lg:gap-12">
-              {PROGRAM_PILLARS.map((pillar) => (
-                <article
+              {PROGRAM_PILLARS.map((pillar, index) => (
+                <Reveal
                   key={pillar.title}
-                  className="border-t-2 border-primary/25 pt-6"
+                  delay={index * 90}
+                  className="h-full"
                 >
-                  <p className="text-xs font-medium text-[#9A6812]">
-                    {pillar.highlight}
-                  </p>
-                  <h3 className="mt-2 font-serif text-2xl font-medium text-foreground">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {pillar.description}
-                  </p>
-                </article>
+                  <article className="h-full border-t-2 border-primary/25 pt-6 transition-colors duration-300 hover:border-primary/70">
+                    <p className="text-xs font-medium text-[#9A6812]">
+                      {pillar.highlight}
+                    </p>
+                    <h3 className="mt-2 font-serif text-2xl font-medium text-foreground">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                      {pillar.description}
+                    </p>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -222,7 +241,7 @@ export default function HomePage() {
           className="scroll-mt-24 border-t border-border bg-white py-20 sm:py-24"
         >
           <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-12">
-            <div className="lg:col-span-4">
+            <Reveal className="lg:col-span-4">
               <h2 className="font-serif text-3xl font-medium tracking-tight text-foreground">
                 Common questions
               </h2>
@@ -230,9 +249,9 @@ export default function HomePage() {
                 Everything you should know before starting your retirement
                 readiness check.
               </p>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-8">
+            <Reveal delay={100} className="lg:col-span-8">
               <Accordion
                 type="single"
                 collapsible
@@ -250,13 +269,13 @@ export default function HomePage() {
                   </AccordionItem>
                 ))}
               </Accordion>
-            </div>
+            </Reveal>
           </div>
         </section>
 
         {/* 5. High-Contrast Closing CTA Band */}
         <section className="bg-[#0D3B40] py-20 text-white sm:py-24">
-          <div className="mx-auto max-w-3xl px-5 text-center sm:px-8">
+          <Reveal className="mx-auto max-w-3xl px-5 text-center sm:px-8">
             <h2 className="font-serif text-3xl font-medium leading-tight tracking-tight sm:text-4xl">
               Take your first step toward a confident retirement.
             </h2>
@@ -269,13 +288,13 @@ export default function HomePage() {
                 type="button"
                 size="lg"
                 onClick={() => setDialogOpen(true)}
-                className="h-12 bg-[#D4952A] px-8 text-sm font-semibold text-[#0D2326] hover:bg-[#C48620]"
+                className="group h-12 bg-[#D4952A] px-8 text-sm font-semibold text-[#0D2326] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#C48620] active:scale-[0.98]"
               >
                 Start your readiness check
-                <ArrowRight className="size-4" />
+                <ArrowRight className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
               </Button>
             </div>
-          </div>
+          </Reveal>
         </section>
       </main>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -82,10 +83,9 @@ export function Navbar({ onGetStarted }: NavbarProps) {
 
         <div className="flex items-center gap-2.5">
           <Button
-            type="button"
+            asChild
             variant="ghost"
             size="sm"
-            onClick={onGetStarted}
             className={cn(
               "hidden text-sm font-medium sm:inline-flex",
               scrolled
@@ -93,7 +93,7 @@ export function Navbar({ onGetStarted }: NavbarProps) {
                 : "text-white/90 hover:bg-white/10 hover:text-white"
             )}
           >
-            Sign in
+            <Link href="/sign-in">Sign in</Link>
           </Button>
           <Button
             type="button"

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -98,7 +99,14 @@ export function GetStartedDialog({
               </Button>
 
               <p className="text-center text-xs leading-relaxed text-muted-foreground">
-                Design prototype preview — please use a fictional email only.
+                Already have access?{" "}
+                <Link
+                  href="/sign-in"
+                  onClick={() => handleOpenChange(false)}
+                  className="font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  Sign in to workspace
+                </Link>
               </p>
             </form>
           </>

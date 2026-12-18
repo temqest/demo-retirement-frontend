@@ -2,13 +2,12 @@
 
 import * as React from "react";
 import { Check, KeyRound, RefreshCw, ShieldCheck } from "lucide-react";
-import { SECURITY_GUARDRAILS } from "@/lib/admin-data";
 import { useAdminState } from "@/lib/use-admin-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export default function AdminSecurityPage() {
-  const { keys, rotateKey } = useAdminState();
+  const { keys, guardrails, rotateKey } = useAdminState();
   const [recentlyRotatedId, setRecentlyRotatedId] = React.useState<
     string | null
   >(null);
@@ -117,7 +116,7 @@ export default function AdminSecurityPage() {
         </div>
 
         <div className="mt-6 divide-y divide-border border-t border-border">
-          {SECURITY_GUARDRAILS.map((guard) => (
+          {guardrails.map((guard) => (
             <div
               key={guard.id}
               className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center"

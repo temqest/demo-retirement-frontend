@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { apiLogout } from "@/lib/api-client";
 import { useAdminState } from "@/lib/use-admin-state";
 
 interface NavItem {
@@ -46,12 +47,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const blockedCount = auditEvents.filter((e) => e.outcome === "Blocked").length;
 
   const handleSignOut = () => {
-    try {
-      sessionStorage.removeItem("project_retire_demo_user");
-      sessionStorage.removeItem("project_retire_demo_role");
-    } catch {
-      // Ignore storage errors
-    }
+    void apiLogout();
   };
 
   return (

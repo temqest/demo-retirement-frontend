@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export default function AdminAuditPage() {
-  const { auditEvents } = useAdminState();
+  const { auditEvents, exportAuditJson } = useAdminState();
   const [outcome, setOutcome] = React.useState<"All" | AuditOutcome>("All");
   const [severity, setSeverity] = React.useState<"All" | AuditSeverity>("All");
   const [exported, setExported] = React.useState(false);
@@ -23,17 +23,8 @@ export default function AdminAuditPage() {
     [auditEvents, outcome, severity]
   );
 
-  const handleExportJson = () => {
-    const json = JSON.stringify(filteredEvents, null, 2);
-    const blob = new Blob([json], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "project-retire-audit-logs.json";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+  const handleExportJson = async () => {
+    await exportAuditJson(outcome, severity, filteredEvents);
     setExported(true);
     setTimeout(() => setExported(false), 2400);
   };

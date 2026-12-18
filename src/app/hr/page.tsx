@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowRight, CalendarHeart, ShieldCheck, Users } from "lucide-react";
 import {
   AGE_BRACKETS,
-  COHORT_RECORDS,
   DEPARTMENTS,
   aggregateCohorts,
 } from "@/lib/hr-data";
@@ -14,19 +13,19 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export default function HrOverviewPage() {
-  const { coachingRequests, campaigns } = useHrState();
+  const { cohorts, coachingRequests, campaigns } = useHrState();
 
-  const orgStats = React.useMemo(() => aggregateCohorts(COHORT_RECORDS), []);
+  const orgStats = React.useMemo(() => aggregateCohorts(cohorts), [cohorts]);
 
   const ageBreakdown = React.useMemo(
     () =>
       AGE_BRACKETS.map((bracket) => ({
         bracket,
         stats: aggregateCohorts(
-          COHORT_RECORDS.filter((r) => r.ageBracket === bracket)
+          cohorts.filter((r) => r.ageBracket === bracket)
         ),
       })),
-    []
+    [cohorts]
   );
 
   const deptBreakdown = React.useMemo(
@@ -34,10 +33,10 @@ export default function HrOverviewPage() {
       DEPARTMENTS.map((dept) => ({
         department: dept,
         stats: aggregateCohorts(
-          COHORT_RECORDS.filter((r) => r.department === dept)
+          cohorts.filter((r) => r.department === dept)
         ),
       })).sort((a, b) => b.stats.avgScore - a.stats.avgScore),
-    []
+    [cohorts]
   );
 
   const pendingCoaching = coachingRequests.filter(

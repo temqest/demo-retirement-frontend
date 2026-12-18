@@ -2,10 +2,25 @@
 
 import * as React from "react";
 import {
+  apiFetch,
+  downloadAuthenticatedFile,
+  getStoredSession,
+  notifyPortalSync,
+  SYNC_EVENT,
+} from "@/lib/api-client";
+import {
   INITIAL_AUDIT_EVENTS,
   INITIAL_MANAGED_KEYS,
+  RBAC_POLICY_MATRIX,
+  SECURITY_GUARDRAILS,
+  SERVICE_HEALTH_ITEMS,
   type AuditEvent,
+  type AuditOutcome,
+  type AuditSeverity,
   type ManagedKey,
+  type RbacPolicyRow,
+  type SecurityGuardrail,
+  type ServiceHealth,
 } from "@/lib/admin-data";
 import { LEARNING_GUIDES } from "@/lib/employee-data";
 
@@ -69,26 +84,92 @@ function nowUtcLabel() {
 }
 
 export function useAdminState() {
-  const [state, setState] = React.useState<StoredAdminState>(DEFAULT_ADMIN_STATE);
+  const [state, setState] =
+    React.useState<StoredAdminState>(DEFAULT_ADMIN_STATE);
+  const [services, setServices] =
+    React.useState<ServiceHealth[]>(SERVICE_HEALTH_ITEMS);
+  const [guardrails, setGuardrails] =
+    React.useState<SecurityGuardrail[]>(SECURITY_GUARDRAILS);
+  const [rbacMatrix, setRbacMatrix] =
+    React.useState<RbacPolicyRow[]>(RBAC_POLICY_MATRIX);
   const [adminEmail, setAdminEmail] = React.useState<string>(
     "patrick.admin@company.com"
   );
+  const [serverDisplayName, setServerDisplayName] = React.useState<
+    string | null
+  >(null);
+
+  const loadAdminData = React.useCallback(async () => {
+    const session = getStoredSession();
+    const canUseAdminApi =
+      session?.accessToken && session.user.role === "admin";
+
+    if (canUseAdminApi) {
+      setAdminEmail(session.user.email);
+      setServerDisplayName(session.user.displayName);
+      try {
+        const [overviewRes, securityRes, auditRes, contentRes] =
+          await Promise.all([
+            apiFetch<{
+              services: ServiceHealth[];
+              lastBackupAt: string;
+            }>("/admin/overview"),
+            apiFetch<{
+              keys: ManagedKey[];
+              guardrails: SecurityGuardrail[];
+            }>("/admin/security"),
+            apiFetch<{ events: AuditEvent[] }>("/admin/audit-logs"),
+            apiFetch<{
+              publishedGuideIds: string[];
+              rbacMatrix: RbacPolicyRow[];
+            }>("/admin/content"),
+          ]);
+
+        setServices(overviewRes.services);
+        setGuardrails(securityRes.guardrails);
+        setRbacMatrix(contentRes.rbacMatrix);
+        setState({
+          keys: securityRes.keys,
+          auditEvents: auditRes.events,
+          lastBackupAt: overviewRes.lastBackupAt,
+          publishedGuideIds: contentRes.publishedGuideIds,
+        });
+        return;
+      } catch {
+        // Fallback to local state if backend is offline
+      }
+    }
+
+    setState(readAdminState());
+    try {
+      const storedEmail = sessionStorage.getItem("project_retire_demo_user");
+      const storedRole = sessionStorage.getItem("project_retire_demo_role");
+      if (storedEmail && storedRole === "admin") {
+        setAdminEmail(storedEmail);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
 
   React.useEffect(() => {
+    let active = true;
     const frame = requestAnimationFrame(() => {
-      setState(readAdminState());
-      try {
-        const storedEmail = sessionStorage.getItem("project_retire_demo_user");
-        const storedRole = sessionStorage.getItem("project_retire_demo_role");
-        if (storedEmail && storedRole === "admin") {
-          setAdminEmail(storedEmail);
-        }
-      } catch {
-        // Ignore storage errors
+      if (active) {
+        void loadAdminData();
       }
     });
-    return () => cancelAnimationFrame(frame);
-  }, []);
+
+    const handleSync = () => {
+      void loadAdminData();
+    };
+    window.addEventListener(SYNC_EVENT, handleSync);
+    return () => {
+      active = false;
+      cancelAnimationFrame(frame);
+      window.removeEventListener(SYNC_EVENT, handleSync);
+    };
+  }, [loadAdminData]);
 
   const update = React.useCallback(
     (updater: (prev: StoredAdminState) => StoredAdminState) => {
@@ -103,6 +184,24 @@ export function useAdminState() {
 
   const rotateKey = React.useCallback(
     (keyId: string) => {
+      const session = getStoredSession();
+      if (session?.accessToken && session.user.role === "admin") {
+        void apiFetch<{ key: ManagedKey; auditEvent: AuditEvent }>(
+          `/admin/keys/${encodeURIComponent(keyId)}/rotate`,
+          { method: "POST" }
+        )
+          .then((res) => {
+            setState((prev) => ({
+              ...prev,
+              keys: prev.keys.map((k) => (k.id === keyId ? res.key : k)),
+              auditEvents: [res.auditEvent, ...prev.auditEvents],
+            }));
+            notifyPortalSync();
+          })
+          .catch(() => {});
+        return;
+      }
+
       const stamp = nowUtcLabel();
       const shortDate = new Date().toLocaleDateString("en-US", {
         month: "short",
@@ -137,6 +236,24 @@ export function useAdminState() {
   );
 
   const triggerBackupSnapshot = React.useCallback(() => {
+    const session = getStoredSession();
+    if (session?.accessToken && session.user.role === "admin") {
+      void apiFetch<{ lastBackupAt: string; auditEvent: AuditEvent }>(
+        "/admin/backups",
+        { method: "POST" }
+      )
+        .then((res) => {
+          setState((prev) => ({
+            ...prev,
+            lastBackupAt: res.lastBackupAt,
+            auditEvents: [res.auditEvent, ...prev.auditEvents],
+          }));
+          notifyPortalSync();
+        })
+        .catch(() => {});
+      return;
+    }
+
     const stamp = nowUtcLabel();
     update((prev) => {
       const newEvent: AuditEvent = {
@@ -158,6 +275,26 @@ export function useAdminState() {
 
   const toggleGuidePublish = React.useCallback(
     (guideId: string, title: string) => {
+      const session = getStoredSession();
+      if (session?.accessToken && session.user.role === "admin") {
+        void apiFetch<{
+          publishedGuideIds: string[];
+          auditEvent: AuditEvent;
+        }>(`/admin/guides/${encodeURIComponent(guideId)}/publish`, {
+          method: "PATCH",
+        })
+          .then((res) => {
+            setState((prev) => ({
+              ...prev,
+              publishedGuideIds: res.publishedGuideIds,
+              auditEvents: [res.auditEvent, ...prev.auditEvents],
+            }));
+            notifyPortalSync();
+          })
+          .catch(() => {});
+        return;
+      }
+
       const stamp = nowUtcLabel();
       update((prev) => {
         const isPublished = prev.publishedGuideIds.includes(guideId);
@@ -183,18 +320,56 @@ export function useAdminState() {
     [adminEmail, update]
   );
 
+  const exportAuditJson = React.useCallback(
+    async (
+      outcome: "All" | AuditOutcome,
+      severity: "All" | AuditSeverity,
+      fallbackEvents: AuditEvent[]
+    ) => {
+      const params = new URLSearchParams();
+      if (outcome !== "All") params.set("outcome", outcome);
+      if (severity !== "All") params.set("severity", severity);
+      const query = params.toString() ? `?${params.toString()}` : "";
+
+      const downloaded = await downloadAuthenticatedFile(
+        `/admin/audit-logs/export${query}`,
+        "project-retire-audit-logs.json"
+      );
+      if (downloaded) {
+        notifyPortalSync();
+        return;
+      }
+
+      const json = JSON.stringify(fallbackEvents, null, 2);
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "project-retire-audit-logs.json";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    },
+    []
+  );
+
   const displayName = React.useMemo(() => {
+    if (serverDisplayName) return serverDisplayName;
     const localPart = adminEmail.split("@")[0] || "Patrick Admin";
     return localPart
       .split(/[._-]+/)
       .filter(Boolean)
       .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
       .join(" ");
-  }, [adminEmail]);
+  }, [adminEmail, serverDisplayName]);
 
   return {
     adminEmail,
     displayName,
+    services,
+    guardrails,
+    rbacMatrix,
     keys: state.keys,
     auditEvents: state.auditEvents,
     lastBackupAt: state.lastBackupAt,
@@ -202,5 +377,6 @@ export function useAdminState() {
     rotateKey,
     triggerBackupSnapshot,
     toggleGuidePublish,
+    exportAuditJson,
   };
 }

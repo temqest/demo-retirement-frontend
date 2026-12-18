@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { apiLogout } from "@/lib/api-client";
 import { useHrState } from "@/lib/use-hr-state";
 
 interface NavItem {
@@ -48,12 +49,7 @@ export function HrShell({ children }: { children: React.ReactNode }) {
   ).length;
 
   const handleSignOut = () => {
-    try {
-      sessionStorage.removeItem("project_retire_demo_user");
-      sessionStorage.removeItem("project_retire_demo_role");
-    } catch {
-      // Ignore storage errors
-    }
+    void apiLogout();
   };
 
   return (

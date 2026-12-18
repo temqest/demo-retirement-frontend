@@ -2,11 +2,7 @@
 
 import * as React from "react";
 import { BookOpen, Check, Clock } from "lucide-react";
-import {
-  LEARNING_GUIDES,
-  type GuideCategory,
-  type LearningGuide,
-} from "@/lib/employee-data";
+import type { GuideCategory, LearningGuide } from "@/lib/employee-data";
 import { useEmployeeState } from "@/lib/use-employee-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -28,7 +24,7 @@ const CATEGORIES: ("All" | GuideCategory)[] = [
 ];
 
 export default function LearningHubPage() {
-  const { state, toggleGuideRead } = useEmployeeState();
+  const { state, publishedGuides, toggleGuideRead } = useEmployeeState();
   const [selectedCategory, setSelectedCategory] = React.useState<
     "All" | GuideCategory
   >("All");
@@ -37,9 +33,9 @@ export default function LearningHubPage() {
   );
 
   const filteredGuides = React.useMemo(() => {
-    if (selectedCategory === "All") return LEARNING_GUIDES;
-    return LEARNING_GUIDES.filter((g) => g.category === selectedCategory);
-  }, [selectedCategory]);
+    if (selectedCategory === "All") return publishedGuides;
+    return publishedGuides.filter((g) => g.category === selectedCategory);
+  }, [publishedGuides, selectedCategory]);
 
   const activeGuideRead = activeGuide
     ? state.readGuideIds.includes(activeGuide.id)
@@ -62,7 +58,7 @@ export default function LearningHubPage() {
         </div>
 
         <Badge variant="teal" className="self-start sm:self-auto">
-          {state.readGuideIds.length} of {LEARNING_GUIDES.length} guides read
+          {state.readGuideIds.filter((id) => publishedGuides.some((g) => g.id === id)).length} of {publishedGuides.length} guides read
         </Badge>
       </div>
 

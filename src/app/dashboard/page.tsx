@@ -22,7 +22,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export default function DashboardOverviewPage() {
-  const { state, displayName, toggleActionMilestone } = useEmployeeState();
+  const { state, publishedGuides, displayName, toggleActionMilestone } =
+    useEmployeeState();
 
   const firstName = displayName.split(" ")[0] || "there";
   const hasScore = state.assessmentScore !== null;
@@ -32,11 +33,11 @@ export default function DashboardOverviewPage() {
     [state.calculator]
   );
 
+  const guides = publishedGuides.length > 0 ? publishedGuides : LEARNING_GUIDES;
   const completedCount = state.completedActionIds.length;
   const totalMilestones = ACTION_MILESTONES.length;
   const nextUnreadGuide =
-    LEARNING_GUIDES.find((g) => !state.readGuideIds.includes(g.id)) ??
-    LEARNING_GUIDES[0];
+    guides.find((g) => !state.readGuideIds.includes(g.id)) ?? guides[0];
 
   return (
     <div className="animate-editorial-enter space-y-8">
@@ -276,7 +277,7 @@ export default function DashboardOverviewPage() {
                 <span>Financial learning</span>
               </div>
               <span className="text-xs text-muted-foreground">
-                {state.readGuideIds.length} of {LEARNING_GUIDES.length} read
+                {state.readGuideIds.length} of {guides.length} read
               </span>
             </div>
             <p className="mt-3 text-xs font-medium text-[#9A6812]">

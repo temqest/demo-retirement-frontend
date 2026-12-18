@@ -2,14 +2,13 @@
 
 import * as React from "react";
 import { ShieldCheck } from "lucide-react";
-import { RBAC_POLICY_MATRIX } from "@/lib/admin-data";
 import { LEARNING_GUIDES } from "@/lib/employee-data";
 import { useAdminState } from "@/lib/use-admin-state";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 
 export default function AdminContentPage() {
-  const { publishedGuideIds, toggleGuidePublish } = useAdminState();
+  const { publishedGuideIds, rbacMatrix, toggleGuidePublish } = useAdminState();
 
   return (
     <div className="animate-editorial-enter space-y-8">
@@ -103,7 +102,7 @@ export default function AdminContentPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {RBAC_POLICY_MATRIX.map((row) => (
+              {rbacMatrix.map((row) => (
                 <tr key={row.role}>
                   <td className="whitespace-nowrap py-3.5 pr-4 font-semibold text-foreground">
                     {row.role}

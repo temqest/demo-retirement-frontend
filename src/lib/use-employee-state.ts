@@ -2,8 +2,16 @@
 
 import * as React from "react";
 import {
+  apiFetch,
+  getStoredSession,
+  notifyPortalSync,
+  SYNC_EVENT,
+} from "@/lib/api-client";
+import {
   DEFAULT_CALCULATOR_INPUTS,
+  LEARNING_GUIDES,
   type CalculatorInputs,
+  type LearningGuide,
 } from "@/lib/employee-data";
 
 export interface EmployeeState {
@@ -14,6 +22,16 @@ export interface EmployeeState {
   readGuideIds: string[];
   completedActionIds: string[];
   coachConsent: boolean;
+}
+
+interface EmployeeWorkspaceApiResponse {
+  user: {
+    email: string;
+    displayName: string;
+    role: string;
+  };
+  state: EmployeeState;
+  publishedGuides: LearningGuide[];
 }
 
 const STORAGE_KEY = "project_retire_employee_state_v1";
@@ -57,22 +75,65 @@ function writeStoredState(next: EmployeeState) {
 
 export function useEmployeeState() {
   const [state, setState] = React.useState<EmployeeState>(INITIAL_STATE);
-  const [userEmail, setUserEmail] = React.useState<string>("alex.rivera@company.com");
+  const [publishedGuides, setPublishedGuides] =
+    React.useState<LearningGuide[]>(LEARNING_GUIDES);
+  const [userEmail, setUserEmail] = React.useState<string>(
+    "alex.rivera@company.com"
+  );
+  const [serverDisplayName, setServerDisplayName] = React.useState<
+    string | null
+  >(null);
   const [hydrated, setHydrated] = React.useState(false);
 
-  React.useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      setState(readStoredState());
+  const loadFromBackendOrLocal = React.useCallback(async () => {
+    const session = getStoredSession();
+    if (session?.accessToken) {
+      setUserEmail(session.user.email);
+      setServerDisplayName(session.user.displayName);
       try {
-        const storedEmail = sessionStorage.getItem("project_retire_demo_user");
-        if (storedEmail) setUserEmail(storedEmail);
+        const res = await apiFetch<EmployeeWorkspaceApiResponse>(
+          "/employee/state"
+        );
+        setState(res.state);
+        setPublishedGuides(res.publishedGuides);
+        setUserEmail(res.user.email);
+        setServerDisplayName(res.user.displayName);
+        writeStoredState(res.state);
+        setHydrated(true);
+        return;
       } catch {
-        // Ignore storage errors
+        // Fallback cleanly to local demo state if backend is unreachable
       }
-      setHydrated(true);
-    });
-    return () => cancelAnimationFrame(frame);
+    }
+
+    setState(readStoredState());
+    try {
+      const storedEmail = sessionStorage.getItem("project_retire_demo_user");
+      if (storedEmail) setUserEmail(storedEmail);
+    } catch {
+      // Ignore storage errors
+    }
+    setHydrated(true);
   }, []);
+
+  React.useEffect(() => {
+    let active = true;
+    const frame = requestAnimationFrame(() => {
+      if (active) {
+        void loadFromBackendOrLocal();
+      }
+    });
+
+    const handleSync = () => {
+      void loadFromBackendOrLocal();
+    };
+    window.addEventListener(SYNC_EVENT, handleSync);
+    return () => {
+      active = false;
+      cancelAnimationFrame(frame);
+      window.removeEventListener(SYNC_EVENT, handleSync);
+    };
+  }, [loadFromBackendOrLocal]);
 
   const updateState = React.useCallback(
     (updater: (prev: EmployeeState) => EmployeeState) => {
@@ -81,6 +142,16 @@ export function useEmployeeState() {
         writeStoredState(next);
         return next;
       });
+    },
+    []
+  );
+
+  const applyServerWorkspace = React.useCallback(
+    (res: EmployeeWorkspaceApiResponse) => {
+      setState(res.state);
+      setPublishedGuides(res.publishedGuides);
+      writeStoredState(res.state);
+      notifyPortalSync();
     },
     []
   );
@@ -96,12 +167,23 @@ export function useEmployeeState() {
           day: "numeric",
           year: "numeric",
         }),
-        completedActionIds: prev.completedActionIds.includes("complete_assessment")
+        completedActionIds: prev.completedActionIds.includes(
+          "complete_assessment"
+        )
           ? prev.completedActionIds
           : [...prev.completedActionIds, "complete_assessment"],
       }));
+
+      if (getStoredSession()?.accessToken) {
+        void apiFetch<EmployeeWorkspaceApiResponse>("/employee/assessment", {
+          method: "POST",
+          body: JSON.stringify({ answers }),
+        })
+          .then(applyServerWorkspace)
+          .catch(() => {});
+      }
     },
-    [updateState]
+    [applyServerWorkspace, updateState]
   );
 
   const saveCalculator = React.useCallback(
@@ -113,8 +195,17 @@ export function useEmployeeState() {
           ? prev.completedActionIds
           : [...prev.completedActionIds, "run_calculator"],
       }));
+
+      if (getStoredSession()?.accessToken) {
+        void apiFetch<EmployeeWorkspaceApiResponse>("/employee/calculator", {
+          method: "PUT",
+          body: JSON.stringify(calculator),
+        })
+          .then(applyServerWorkspace)
+          .catch(() => {});
+      }
     },
-    [updateState]
+    [applyServerWorkspace, updateState]
   );
 
   const toggleGuideRead = React.useCallback(
@@ -125,7 +216,8 @@ export function useEmployeeState() {
           ? prev.readGuideIds.filter((id) => id !== guideId)
           : [...prev.readGuideIds, guideId];
         const nextActions =
-          nextRead.length > 0 && !prev.completedActionIds.includes("read_first_guide")
+          nextRead.length > 0 &&
+          !prev.completedActionIds.includes("read_first_guide")
             ? [...prev.completedActionIds, "read_first_guide"]
             : prev.completedActionIds;
         return {
@@ -134,8 +226,17 @@ export function useEmployeeState() {
           completedActionIds: nextActions,
         };
       });
+
+      if (getStoredSession()?.accessToken) {
+        void apiFetch<EmployeeWorkspaceApiResponse>(
+          `/employee/guides/${encodeURIComponent(guideId)}/toggle`,
+          { method: "POST" }
+        )
+          .then(applyServerWorkspace)
+          .catch(() => {});
+      }
     },
-    [updateState]
+    [applyServerWorkspace, updateState]
   );
 
   const toggleActionMilestone = React.useCallback(
@@ -149,8 +250,17 @@ export function useEmployeeState() {
             : [...prev.completedActionIds, actionId],
         };
       });
+
+      if (getStoredSession()?.accessToken) {
+        void apiFetch<EmployeeWorkspaceApiResponse>(
+          `/employee/milestones/${encodeURIComponent(actionId)}/toggle`,
+          { method: "POST" }
+        )
+          .then(applyServerWorkspace)
+          .catch(() => {});
+      }
     },
-    [updateState]
+    [applyServerWorkspace, updateState]
   );
 
   const setCoachConsent = React.useCallback(
@@ -159,26 +269,45 @@ export function useEmployeeState() {
         ...prev,
         coachConsent: consent,
       }));
+
+      if (getStoredSession()?.accessToken) {
+        void apiFetch<EmployeeWorkspaceApiResponse>("/employee/consent", {
+          method: "PATCH",
+          body: JSON.stringify({ consent }),
+        })
+          .then(applyServerWorkspace)
+          .catch(() => {});
+      }
     },
-    [updateState]
+    [applyServerWorkspace, updateState]
   );
 
   const resetDemoData = React.useCallback(() => {
     writeStoredState(INITIAL_STATE);
     setState(INITIAL_STATE);
-  }, []);
+
+    if (getStoredSession()?.accessToken) {
+      void apiFetch<EmployeeWorkspaceApiResponse>("/employee/reset", {
+        method: "POST",
+      })
+        .then(applyServerWorkspace)
+        .catch(() => {});
+    }
+  }, [applyServerWorkspace]);
 
   const displayName = React.useMemo(() => {
+    if (serverDisplayName) return serverDisplayName;
     const localPart = userEmail.split("@")[0] || "Alex";
     return localPart
       .split(/[._-]+/)
       .filter(Boolean)
       .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
       .join(" ");
-  }, [userEmail]);
+  }, [serverDisplayName, userEmail]);
 
   return {
     state,
+    publishedGuides,
     hydrated,
     userEmail,
     displayName,

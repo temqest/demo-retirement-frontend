@@ -4,17 +4,17 @@ import * as React from "react";
 import { Download, RotateCcw, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import {
   AGE_BRACKETS,
-  COHORT_RECORDS,
   DEPARTMENTS,
   aggregateCohorts,
-  buildAnonymizedCsv,
   type AgeBracket,
   type Department,
 } from "@/lib/hr-data";
+import { useHrState } from "@/lib/use-hr-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export default function HrCohortsPage() {
+  const { cohorts, exportCohortsCsv } = useHrState();
   const [selectedDept, setSelectedDept] = React.useState<"All" | Department>(
     "All"
   );
@@ -25,12 +25,12 @@ export default function HrCohortsPage() {
 
   const filteredRecords = React.useMemo(
     () =>
-      COHORT_RECORDS.filter(
+      cohorts.filter(
         (r) =>
           (selectedDept === "All" || r.department === selectedDept) &&
           (selectedAge === "All" || r.ageBracket === selectedAge)
       ),
-    [selectedDept, selectedAge]
+    [cohorts, selectedDept, selectedAge]
   );
 
   const stats = React.useMemo(
@@ -38,17 +38,8 @@ export default function HrCohortsPage() {
     [filteredRecords]
   );
 
-  const handleExportCsv = () => {
-    const csv = buildAnonymizedCsv(filteredRecords);
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `project-retire-anonymized-cohorts.csv`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+  const handleExportCsv = async () => {
+    await exportCohortsCsv(selectedDept, selectedAge, filteredRecords);
     setExported(true);
     setTimeout(() => setExported(false), 2500);
   };

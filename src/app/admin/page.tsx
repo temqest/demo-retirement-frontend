@@ -8,13 +8,13 @@ import {
   DatabaseBackup,
   ShieldCheck,
 } from "lucide-react";
-import { SERVICE_HEALTH_ITEMS } from "@/lib/admin-data";
 import { useAdminState } from "@/lib/use-admin-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export default function AdminOverviewPage() {
-  const { lastBackupAt, auditEvents, triggerBackupSnapshot } = useAdminState();
+  const { services, lastBackupAt, auditEvents, triggerBackupSnapshot } =
+    useAdminState();
   const [snapshotCreated, setSnapshotCreated] = React.useState(false);
 
   const blockedEvents = auditEvents.filter(
@@ -137,7 +137,7 @@ export default function AdminOverviewPage() {
         </div>
 
         <div className="mt-6 divide-y divide-border border-t border-border">
-          {SERVICE_HEALTH_ITEMS.map((svc) => (
+          {services.map((svc) => (
             <div
               key={svc.id}
               className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center"

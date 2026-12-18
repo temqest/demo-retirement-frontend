@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { apiLogout } from "@/lib/api-client";
 import { useEmployeeState } from "@/lib/use-employee-state";
 
 interface NavItem {
@@ -57,11 +58,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
   const handleSignOut = () => {
-    try {
-      sessionStorage.removeItem("project_retire_demo_user");
-    } catch {
-      // Ignore storage errors
-    }
+    void apiLogout();
   };
 
   return (

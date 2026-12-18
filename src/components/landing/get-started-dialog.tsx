@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { apiFetch } from "@/lib/api-client";
 import {
   Dialog,
   DialogContent,
@@ -23,11 +24,27 @@ export function GetStartedDialog({
 }: GetStartedDialogProps) {
   const [email, setEmail] = React.useState("");
   const [submitted, setSubmitted] = React.useState(false);
+  const [submitting, setSubmitting] = React.useState(false);
+  const [serverSaved, setServerSaved] = React.useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSubmitted(true);
+    const trimmed = email.trim();
+    if (!trimmed) return;
+    setSubmitting(true);
+    try {
+      await apiFetch("/public/preview-signup", {
+        method: "POST",
+        body: JSON.stringify({ email: trimmed }),
+        skipAuth: true,
+      });
+      setServerSaved(true);
+    } catch {
+      setServerSaved(false);
+    } finally {
+      setSubmitting(false);
+      setSubmitted(true);
+    }
   };
 
   const handleOpenChange = (nextOpen: boolean) => {
@@ -35,6 +52,7 @@ export function GetStartedDialog({
     if (!nextOpen) {
       setTimeout(() => {
         setSubmitted(false);
+        setServerSaved(false);
         setEmail("");
       }, 200);
     }
@@ -52,10 +70,21 @@ export function GetStartedDialog({
               You’re on the preview list
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              This is an interactive design prototype for Project Retire. No
-              real account was created and{" "}
-              <span className="font-medium text-foreground">{email}</span> was
-              not stored.
+              {serverSaved ? (
+                <>
+                  We registered{" "}
+                  <span className="font-medium text-foreground">{email}</span>{" "}
+                  for preview updates. You can also sign in immediately to try
+                  the Employee, HR, or Admin workspace.
+                </>
+              ) : (
+                <>
+                  This is an interactive design prototype for Project Retire. No
+                  real account was created and{" "}
+                  <span className="font-medium text-foreground">{email}</span>{" "}
+                  was not stored.
+                </>
+              )}
             </p>
             <Button
               type="button"
@@ -94,8 +123,13 @@ export function GetStartedDialog({
                 />
               </div>
 
-              <Button type="submit" size="lg" className="w-full">
-                Continue
+              <Button
+                type="submit"
+                size="lg"
+                disabled={submitting}
+                className="w-full"
+              >
+                {submitting ? "Submitting..." : "Continue"}
               </Button>
 
               <p className="text-center text-xs leading-relaxed text-muted-foreground">

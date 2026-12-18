@@ -5,9 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ApiError, apiLogin, type UserRole } from "@/lib/api-client";
 import { cn } from "@/lib/utils";
-
-type UserRole = "employee" | "hr" | "admin";
 
 export default function SignInPage() {
   const router = useRouter();
@@ -18,7 +17,7 @@ export default function SignInPage() {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
@@ -34,13 +33,33 @@ export default function SignInPage() {
 
     setIsSubmitting(true);
     try {
-      sessionStorage.setItem("project_retire_demo_user", trimmedEmail);
-      sessionStorage.setItem("project_retire_demo_role", role);
-    } catch {
-      // Ignore storage errors in restricted environments
-    }
+      const session = await apiLogin({
+        email: trimmedEmail,
+        password,
+        role,
+      });
 
-    setTimeout(() => {
+      if (session.user.role === "admin") {
+        router.push("/admin");
+      } else if (session.user.role === "hr") {
+        router.push("/hr");
+      } else {
+        router.push("/dashboard");
+      }
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setError(err.message);
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Offline static-preview fallback if backend server is unreachable
+      try {
+        sessionStorage.setItem("project_retire_demo_user", trimmedEmail);
+        sessionStorage.setItem("project_retire_demo_role", role);
+      } catch {
+        // Ignore storage errors
+      }
       if (role === "admin") {
         router.push("/admin");
       } else if (role === "hr") {
@@ -48,7 +67,7 @@ export default function SignInPage() {
       } else {
         router.push("/dashboard");
       }
-    }, 400);
+    }
   };
 
   const fillDemoAccount = () => {

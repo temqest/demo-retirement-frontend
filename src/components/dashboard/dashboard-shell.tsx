@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquareText,
   ShieldCheck,
   X,
 } from "lucide-react";
@@ -36,6 +37,11 @@ const NAV_ITEMS: NavItem[] = [
     icon: Calculator,
   },
   { label: "Learning Hub", href: "/dashboard/learn", icon: BookOpen },
+  {
+    label: "AI Assistant",
+    href: "/dashboard/assistant",
+    icon: MessageSquareText,
+  },
   {
     label: "Privacy & Settings",
     href: "/dashboard/settings",
@@ -196,7 +202,14 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content Canvas */}
       <main className="flex-1 lg:pl-64">
-        <div className="mx-auto max-w-5xl px-4 py-7 sm:px-8 sm:py-10">
+        <div
+          className={cn(
+            "mx-auto px-4 sm:px-8",
+            isRouteActive(pathname, "/dashboard/assistant")
+              ? "max-w-6xl py-5 sm:py-6"
+              : "max-w-5xl py-7 sm:py-10"
+          )}
+        >
           {children}
         </div>
       </main>

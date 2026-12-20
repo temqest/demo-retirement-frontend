@@ -144,7 +144,7 @@ export default function SignInPage() {
   return (
     <div className="grid min-h-[100svh] bg-[#F6F8F7] text-foreground lg:grid-cols-12">
       {/* Left Editorial Atmospheric Panel (Desktop) */}
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-[#0A2225] p-10 text-white lg:col-span-5 lg:flex xl:p-14">
+      <aside className="relative hidden flex-col overflow-hidden bg-[#0A2225] p-10 text-white lg:col-span-5 lg:flex xl:p-14">
         <Image
           src="/images/story-morning-table.jpg"
           alt="An open reflection journal, pen, ceramic vase, and black coffee on a warm oak table"
@@ -175,27 +175,29 @@ export default function SignInPage() {
           <span className="h-px w-10 bg-[#F0C97A]/50" aria-hidden="true" />
         </div>
 
-        {/* Bottom Editorial Thesis & Quiet Reassurance */}
-        <div className="relative z-10 max-w-md">
-          <p
-            style={{ animationDelay: "60ms" }}
-            className="animate-editorial-enter text-xs font-semibold uppercase tracking-[0.16em] text-[#F0C97A]"
-          >
-            Employee Financial Wellness
-          </p>
-          <h2
-            style={{ animationDelay: "130ms" }}
-            className="animate-editorial-enter mt-3 font-serif text-3xl font-medium leading-[1.14] tracking-tight text-white text-balance xl:text-[2.45rem]"
-          >
-            Pick up right where your plan left off.
-          </h2>
-          <p
-            style={{ animationDelay: "200ms" }}
-            className="animate-editorial-enter mt-4 text-sm leading-relaxed text-[#D2E2E4]"
-          >
-            Check your readiness baseline, revisit your decade milestones, and
-            explore plain-language guides at your own pace.
-          </p>
+        {/* Centered Editorial Thesis */}
+        <div className="relative z-10 flex flex-1 items-center">
+          <div className="max-w-md">
+            <p
+              style={{ animationDelay: "60ms" }}
+              className="animate-editorial-enter text-xs font-semibold uppercase tracking-[0.16em] text-[#F0C97A]"
+            >
+              Employee Financial Wellness
+            </p>
+            <h2
+              style={{ animationDelay: "130ms" }}
+              className="animate-editorial-enter mt-3 font-serif text-3xl font-medium leading-[1.14] tracking-tight text-white text-balance xl:text-[2.45rem]"
+            >
+              Pick up right where your plan left off.
+            </h2>
+            <p
+              style={{ animationDelay: "200ms" }}
+              className="animate-editorial-enter mt-4 text-sm leading-relaxed text-[#D2E2E4]"
+            >
+              Check your readiness baseline, revisit your decade milestones, and
+              explore plain-language guides at your own pace.
+            </p>
+          </div>
         </div>
       </aside>
 

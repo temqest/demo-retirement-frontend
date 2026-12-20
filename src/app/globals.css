@@ -26,6 +26,7 @@
 
   --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Newsreader Variable", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
 
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
@@ -132,6 +133,28 @@
   }
 }
 
+@keyframes stage-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(2%, 2%, 0) scale(1.06);
+    opacity: 0.78;
+  }
+}
+
 @layer utilities {
   .animate-hero-settle {
     animation: hero-settle 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -147,5 +170,39 @@
 
   .animate-accordion-up {
     animation: accordion-up 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-stage-enter {
+    animation: stage-enter 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-ambient-drift {
+    animation: ambient-drift 14s ease-in-out infinite alternate;
+  }
+
+  .card-sheen {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .card-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      360px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+      rgba(212, 149, 42, 0.11),
+      rgba(13, 59, 64, 0.03) 42%,
+      transparent 72%
+    );
+    opacity: 0;
+    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .card-sheen:hover::before {
+    opacity: 1;
   }
 }

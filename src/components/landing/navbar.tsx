@@ -69,6 +69,17 @@ export function Navbar({ onGetStarted }: NavbarProps) {
             Programs
           </a>
           <a
+            href="#stages"
+            className={cn(
+              "text-sm font-medium transition-colors",
+              scrolled
+                ? "text-muted-foreground hover:text-foreground"
+                : "text-white/80 hover:text-white"
+            )}
+          >
+            By Decade
+          </a>
+          <a
             href="#faq"
             className={cn(
               "text-sm font-medium transition-colors",

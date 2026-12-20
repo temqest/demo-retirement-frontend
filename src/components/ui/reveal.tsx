@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 interface RevealProps extends React.HTMLAttributes<HTMLDivElement> {
   delay?: number;
-  variant?: "rise" | "scale";
+  variant?: "rise" | "scale" | "fade" | "line";
 }
 
 /**
@@ -42,15 +42,26 @@ export function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -32px 0px" }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const hiddenTransform =
-    variant === "scale" ? "translate-y-2 scale-[0.985]" : "translate-y-4";
+  const hiddenClass =
+    variant === "line"
+      ? "origin-left scale-x-0 opacity-0"
+      : variant === "scale"
+        ? "opacity-0 translate-y-2 scale-[0.985]"
+        : variant === "fade"
+          ? "opacity-0"
+          : "opacity-0 translate-y-4";
+
+  const visibleClass =
+    variant === "line"
+      ? "origin-left scale-x-100 opacity-100"
+      : "opacity-100 translate-y-0 scale-100";
 
   return (
     <div
@@ -61,7 +72,7 @@ export function Reveal({
       }}
       className={cn(
         "transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
-        visible ? "opacity-100 translate-y-0 scale-100" : `opacity-0 ${hiddenTransform}`,
+        visible ? visibleClass : hiddenClass,
         className
       )}
       {...props}

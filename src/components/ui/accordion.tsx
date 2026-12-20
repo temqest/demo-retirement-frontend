@@ -18,7 +18,11 @@ function AccordionItem({
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("border-b border-border last:border-b-0", className)}
+      className={cn(
+        "relative border-b border-border transition-colors duration-300 first:border-t data-[state=open]:bg-secondary/60",
+        "before:pointer-events-none before:absolute before:inset-y-0 before:left-0 before:w-[3px] before:bg-[#D4952A] before:opacity-0 before:transition-opacity before:duration-300 data-[state=open]:before:opacity-100",
+        className
+      )}
       {...props}
     />
   );
@@ -34,13 +38,19 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "flex flex-1 items-center justify-between gap-4 py-4 text-left text-sm font-medium text-foreground transition-colors hover:text-primary cursor-pointer [&[data-state=open]>svg]:rotate-180",
+          "group flex flex-1 cursor-pointer items-center justify-between gap-4 px-5 py-5 text-left text-base font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&[data-state=open]_[data-accordion-icon]>svg]:rotate-180 [&[data-state=open]_[data-accordion-icon]]:border-primary/25 [&[data-state=open]_[data-accordion-icon]]:bg-primary [&[data-state=open]_[data-accordion-icon]]:text-white",
           className
         )}
         {...props}
       >
-        {children}
-        <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]" />
+        <span className="leading-snug">{children}</span>
+        <span
+          data-accordion-icon=""
+          aria-hidden="true"
+          className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-white text-muted-foreground transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:border-primary/30 group-hover:text-primary"
+        >
+          <ChevronDown className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]" />
+        </span>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );
@@ -57,7 +67,7 @@ function AccordionContent({
       className="overflow-hidden text-sm text-muted-foreground data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
       {...props}
     >
-      <div className={cn("pb-4 pt-0 leading-relaxed", className)}>
+      <div className={cn("px-5 pb-6 pt-0 pr-12 leading-relaxed", className)}>
         {children}
       </div>
     </AccordionPrimitive.Content>

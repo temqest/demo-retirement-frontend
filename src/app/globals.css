@@ -239,7 +239,18 @@
     z-index: 0;
   }
 
-  .card-sheen:hover::before {
-    opacity: 1;
+  @media (hover: hover) {
+    .card-sheen:hover::before {
+      opacity: 1;
+    }
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

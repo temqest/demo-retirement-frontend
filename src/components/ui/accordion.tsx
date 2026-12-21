@@ -38,7 +38,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group flex flex-1 cursor-pointer items-center justify-between gap-4 px-5 py-5 text-left text-base font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&[data-state=open]_[data-accordion-icon]>svg]:rotate-180 [&[data-state=open]_[data-accordion-icon]]:border-primary/25 [&[data-state=open]_[data-accordion-icon]]:bg-primary [&[data-state=open]_[data-accordion-icon]]:text-white",
+          "group flex min-h-14 flex-1 cursor-pointer items-center justify-between gap-3.5 px-4 py-4 text-left text-[15px] font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring sm:gap-4 sm:px-5 sm:py-5 sm:text-base [&[data-state=open]_[data-accordion-icon]>svg]:rotate-180 [&[data-state=open]_[data-accordion-icon]]:border-primary/25 [&[data-state=open]_[data-accordion-icon]]:bg-primary [&[data-state=open]_[data-accordion-icon]]:text-white",
           className
         )}
         {...props}
@@ -67,7 +67,7 @@ function AccordionContent({
       className="overflow-hidden text-sm text-muted-foreground data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
       {...props}
     >
-      <div className={cn("px-5 pb-6 pt-0 pr-12 leading-relaxed", className)}>
+      <div className={cn("px-4 pb-5 pt-0 pr-5 leading-relaxed sm:px-5 sm:pb-6 sm:pr-12", className)}>
         {children}
       </div>
     </AccordionPrimitive.Content>

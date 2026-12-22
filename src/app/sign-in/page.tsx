@@ -50,6 +50,8 @@ const DEMO_ACCOUNTS: DemoAccount[] = [
   },
 ];
 
+const IS_DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE !== "false";
+
 function inferRoleFromEmail(emailValue: string): UserRole {
   const normalized = emailValue.trim().toLowerCase();
   const matched = DEMO_ACCOUNTS.find((acct) => acct.email === normalized);
@@ -114,7 +116,15 @@ export default function SignInPage() {
         return;
       }
 
-      // Offline static-preview fallback if backend server is unreachable
+      if (!IS_DEMO_MODE) {
+        setError(
+          "Unable to reach the authentication service. Please check your connection and try again."
+        );
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Offline static-preview fallback if backend server is unreachable in demo mode
       try {
         sessionStorage.setItem("project_retire_demo_user", trimmedEmail);
         sessionStorage.setItem("project_retire_demo_role", resolvedRole);
@@ -285,21 +295,23 @@ export default function SignInPage() {
                   >
                     Password
                   </label>
-                  <button
-                    type="button"
-                    onClick={fillDemoAccount}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground transition-all duration-200 hover:bg-[#F3E5C5] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                  >
-                    <RefreshCw
-                      aria-hidden="true"
-                      style={{ transform: `rotate(${cycleCount * 180}deg)` }}
-                      className="size-3 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                    />
-                    <span>
-                      Fill demo credentials
-                      {activeAccount ? ` · ${activeAccount.label}` : ""}
-                    </span>
-                  </button>
+                  {IS_DEMO_MODE && (
+                    <button
+                      type="button"
+                      onClick={fillDemoAccount}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground transition-all duration-200 hover:bg-[#F3E5C5] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    >
+                      <RefreshCw
+                        aria-hidden="true"
+                        style={{ transform: `rotate(${cycleCount * 180}deg)` }}
+                        className="size-3 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                      />
+                      <span>
+                        Fill demo credentials
+                        {activeAccount ? ` · ${activeAccount.label}` : ""}
+                      </span>
+                    </button>
+                  )}
                 </div>
                 <div className="relative mt-1.5">
                   <Lock
